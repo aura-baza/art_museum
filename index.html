@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los pioneros de la psicología precientífica | Museo Virtual UNAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="tema-portada">
+
+  <!-- Barra superior permanente (se oculta solo en portada para mayor inmersión, o se muestra en todas las salas) -->
+  <header class="topbar" id="topbar" style="display:none;">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <button class="btn" onclick="goToView('portada')" title="Ir a la portada">🏛️ Inicio</button>
+        <button class="btn" onclick="toggleIndexModal(true)" title="Abrir mapa del recorrido">🗺️ Índice</button>
+        <button class="btn" id="btnPrevTop" onclick="prevView()">← Anterior</button>
+        <button class="btn btn-primary" id="btnNextTop" onclick="nextView()">Siguiente →</button>
+      </div>
+
+      <div class="sala-indicator">
+        <span class="sala-indicator-text" id="roomIndicatorText">Bienvenida</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="btn" id="audioToggleBtn" onclick="toggleAmbientMusic()" title="Activar o silenciar música ambiental del museo">🎵 Música: Off</button>
+      </div>
+    </div>
+    <div class="legend-bar">
+      <span style="font-weight:700; color:var(--sepia-medio);">Convención de aportes:</span>
+      <span class="legend-item"><span class="badge badge-naturales"><span class="badge-dot"></span> Ciencias naturales</span> (cuerpo, biología, procesos físicos)</span>
+      <span class="legend-item"><span class="badge badge-sociales"><span class="badge-dot"></span> Ciencias sociales</span> (pensamiento, experiencia, cultura, sociedad)</span>
+      <span class="legend-item"><span class="badge badge-ambas"><span class="badge-dot"></span> Ambas</span> (relacionan ambas perspectivas)</span>
+    </div>
+  </header>
+
+  <main id="appContainer"></main>
+
+  <!-- Modal Índice / Mapa del Museo -->
+  <div class="modal-backdrop" id="indexModal" onclick="if(event.target===this) toggleIndexModal(false)">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h2 style="margin:0; font-size:1.8rem;">Mapa del Museo Virtual</h2>
+        <button class="btn" onclick="toggleIndexModal(false)">✕ Cerrar</button>
+      </div>
+      <p style="margin:8px 0 4px; color:var(--sepia-medio);">
+        Recorrido cronológico por cinco salas históricas, la puerta de salida hacia la psicología científica, una sala de síntesis y el cierre documental.
+      </p>
+      <div class="index-grid" id="indexModalGrid"></div>
+    </div>
+  </div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/imagenes.js"></script>
+  <script src="js/ilustraciones.js"></script>
+  <script src="js/navegacion.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/vistas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
